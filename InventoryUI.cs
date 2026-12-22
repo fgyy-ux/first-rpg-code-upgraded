@@ -4,7 +4,7 @@ public class InventoryUI : Control
 {
     public Inventory PlayerInventory;
     public PackedScene SlotPreFab;
-    public Control GridContainer;
+    public GridContainer GridContainer;
 
     public override void _Ready()
     {
@@ -12,7 +12,7 @@ public class InventoryUI : Control
 
         SlotPreFab = GD.Load<PackedScene>("res://InventorySlot.tscn");
 
-        GridContainer = GetNode<Control>("/root/World/CanvasLayer/InventoryHUD/InventoryUI/PanelContainer/ScrollContainer/GridContainer");
+        GridContainer = GetNode<GridContainer>("PanelContainer/ScrollContainer/GridContainer");
 
         if (PlayerInventory == null)
         {
@@ -26,6 +26,9 @@ public class InventoryUI : Control
             return;
         }
 
+        GridContainer.Columns = 5;
+        GridContainer.RectMinSize = new Vector2(220, 180);
+
         GD.Print($"[DEBUG] Initializing inventory UI with {PlayerInventory.Size} slots.");
         for (int i = 0; i < PlayerInventory.Size; i++)
         {
@@ -34,12 +37,17 @@ public class InventoryUI : Control
             if (slotInstance != null)
             {
                 slotInstance.SlotIndex = i;
-                   GridContainer.AddChild(slotInstance);
+                slotInstance.Name = $"Slot{i + 1:00}";
+                slotInstance.RectMinSize = new Vector2(40, 40);
+                GridContainer.AddChild(slotInstance);
             }
             else
             {
                 GD.PrintErr("Failed to instance InventorySlot from SlotPreFab.");
             }
         }
+
+        GridContainer.QueueSort();
+        GD.Print($"[DEBUG] Created {GridContainer.GetChildCount()} inventory slots.");
     }
 }

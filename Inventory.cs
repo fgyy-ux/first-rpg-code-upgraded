@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class Inventory : Node
 {
-    [Export] public int Size = 10;
+    [Export] public int Size = 20;
 
     public List<InventorySlot> Slots = new List<InventorySlot>();
 
