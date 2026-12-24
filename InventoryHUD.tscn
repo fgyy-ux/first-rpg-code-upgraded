@@ -49,8 +49,8 @@ margin_bottom = 197.0
 rect_min_size = Vector2( 220, 180 )
 
 [node name="GridContainer" type="GridContainer" parent="InventoryUI/PanelContainer/ScrollContainer"]
-margin_left = 8.0
-margin_top = 8.0
+margin_left = 10.0
+margin_top = 10.0
 margin_right = 236.0
 margin_bottom = 194.0
 size_flags_horizontal = 3

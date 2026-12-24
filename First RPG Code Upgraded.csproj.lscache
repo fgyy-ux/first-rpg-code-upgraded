@@ -1,4 +1,4 @@
-version=1
+version=2.4
 
 # This file caches language service data to improve the performance of C# Dev Kit.
 # It is not intended for manual editing. It can safely be deleted and will be
@@ -8,23 +8,27 @@ version=1
 #   "dotnet.projectsystem.cacheInProjectFolder": true
 
 [project]
+project=First RPG Code Upgraded.csproj
 language=C#
 primary
 lastDtbSucceeded
 
 [properties]
 AssemblyName=First RPG Code Upgraded
-CommandLineArgsForDesignTimeEvaluation=-langversion:7.3 -define:GODOT;GODOT_WINDOWS;GODOT_PC;TRACE;TOOLS
-CompilerGeneratedFilesOutputPath=
+BaseIntermediateOutputPath=<PATH>.mono/temp/obj/
+BaseOutputPath=<PATH>.mono/temp/bin/
+DebugSymbols=true
+HotReloadBrowserToolsEnabled=false
+IntermediateOutputPath=<PATH>.mono/temp/obj/Debug/
 MaxSupportedLangVersion=7.3
+Optimize=false
+OutputType=Library
 ProjectAssetsFile=<PATH>.mono/temp/obj/project.assets.json
 RootNamespace=FirstRPGCodeUpgraded
-RunAnalyzers=
-RunAnalyzersDuringLiveAnalysis=
-SolutionPath=<PATH>First RPG Code Upgraded.sln
+TargetFramework=net472
 TargetFrameworkIdentifier=.NETFramework
+TargetFrameworkVersion=v4.7.2
 TargetPath=<PATH>.mono/temp/bin/Debug/First RPG Code Upgraded.dll
-TargetRefPath=
 TemporaryDependencyNodeTargetIdentifier=net472
 
 [commandLineArguments]
@@ -59,6 +63,7 @@ Enemy.cs
 HealthBar.cs
 Inventory.cs
 InventorySlot.cs
+InventoryUI.cs
 Item.cs
 ItemData.cs
 Player.cs
@@ -68,7 +73,7 @@ StaminaBar.cs
 .mono/assemblies/Debug/
  GodotSharp.dll
  GodotSharpEditor.dll
-<NUGET>/microsoft.netframework.referenceassemblies.net472/1.0.3/build/.NETFramework/v4.7.2/
+<NETFXREF>/v4.7.2/
  Facades/netstandard.dll
  mscorlib.dll
  System.Core.dll
@@ -81,5 +86,12 @@ StaminaBar.cs
  System.Xml.dll
  System.Xml.Linq.dll
 
+[analyzerReferences]
+
 [analyzerConfigFiles]
 .mono/temp/obj/Debug/First RPG Code Upgraded.GeneratedMSBuildEditorConfig.editorconfig
+
+[projectReferences]
+
+[capabilities]
+Pack
