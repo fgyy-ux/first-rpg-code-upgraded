@@ -106,4 +106,21 @@ public class Inventory : Node
 
         return false;
     }
+
+    public void PrintContents()
+    {
+        for (int i = 0; i < Slots.Count; i++)
+        {
+            InventorySlotData slot = Slots[i];
+
+            if (slot.IsEmpty)
+            {
+                GD.Print($"Slot {i + 1}: empty");
+            }
+            else
+            {
+                GD.Print($"Slot {i + 1}: {slot.Item.DisplayName} x{slot.Amount}");
+            }
+        }
+    }
 }

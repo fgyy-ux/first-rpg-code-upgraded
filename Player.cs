@@ -126,6 +126,7 @@ public class Player : KinematicBody2D
 				if (inventory.AddItem(item.Data, item.Amount))
 				{
 					GD.Print("Picked up: " + item.Data.DisplayName);
+					inventory.PrintContents();
 					item.QueueFree();
 				}
 				else
