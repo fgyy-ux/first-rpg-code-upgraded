@@ -5,13 +5,13 @@ public class Inventory : Node
 {
     [Export] public int Size = 20;
 
-    public List<InventorySlot> Slots = new List<InventorySlot>();
+    public List<InventorySlotData> Slots = new List<InventorySlotData>();
 
     public override void _Ready()
     {
         for (int i = 0; i < Size; i++)
         {
-            Slots.Add(new InventorySlot());
+            Slots.Add(new InventorySlotData());
         }
     }
 
@@ -24,7 +24,7 @@ public class Inventory : Node
 
         int availableSpace = 0;
 
-        foreach (InventorySlot slot in Slots)
+        foreach (InventorySlotData slot in Slots)
         {
             if (slot.IsEmpty)
             {
@@ -50,7 +50,7 @@ public class Inventory : Node
 
         if (item.Stackable)
         {
-            foreach (InventorySlot slot in Slots)
+            foreach (InventorySlotData slot in Slots)
             {
                 if (!slot.IsEmpty)
                 {
@@ -74,7 +74,7 @@ public class Inventory : Node
             }
         }
 
-        foreach (InventorySlot slot in Slots)
+        foreach (InventorySlotData slot in Slots)
         {
             if (slot.IsEmpty)
             {

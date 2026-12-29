@@ -17,20 +17,24 @@ value = 100.0
 script = ExtResource( 1 )
 
 [node name="StaminaBar" type="ProgressBar" parent="."]
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = 362.0
+margin_left = -138.0
 margin_top = -25.0
-margin_right = -362.0
+margin_right = 138.0
 value = 100.0
 script = ExtResource( 2 )
 
 [node name="StaminaIcon" type="TextureRect" parent="."]
-margin_left = 334.0
-margin_top = 576.0
-margin_right = 358.0
-margin_bottom = 600.0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -166.0
+margin_top = -24.0
+margin_right = -142.0
 texture = ExtResource( 3 )
 expand = true
 __meta__ = {
@@ -38,10 +42,14 @@ __meta__ = {
 }
 
 [node name="StaminaLabel" type="Label" parent="."]
-margin_left = 363.0
-margin_top = 551.0
-margin_right = 463.0
-margin_bottom = 575.0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -137.0
+margin_top = -49.0
+margin_right = -37.0
+margin_bottom = -25.0
 text = "Stamina"
 __meta__ = {
 "_edit_use_anchors_": true

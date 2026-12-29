@@ -14,6 +14,15 @@ config/name="[Dev Test] Spectros"
 run/main_scene="res://Scenes/World.tscn"
 config/icon="res://icon.png"
 
+[autoload]
+
+WindowsManager="*res://WindowsManager.cs"
+
+[display]
+
+window/size/width=1000
+window/size/height=624
+
 [gui]
 
 common/drop_mouse_on_gui_input_disabled=true
