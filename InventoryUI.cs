@@ -37,6 +37,8 @@ public class InventoryUI : Control
             if (slotInstance != null)
             {
                 slotInstance.SlotIndex = i;
+                slotInstance.SlotData = PlayerInventory.Slots[i];
+                slotInstance.UpdateDisplay();
                 slotInstance.Name = $"Slot{i + 1:00}";
                 slotInstance.RectMinSize = new Vector2(40, 40);
                 GridContainer.AddChild(slotInstance);
