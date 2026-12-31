@@ -66,7 +66,8 @@ public class Player : KinematicBody2D
 			{
 				TryInteract();
 			}
-		if (Input.IsActionJustPressed("attack") && AttackTimer <= 0)
+		bool mouseOverUI = inventoryUI.IsPointerOverInventory();
+		if (Input.IsActionJustPressed("attack") && AttackTimer <= 0 && !mouseOverUI)
 		{
 			if (currentStamina < attackStaminaCost)
 			{

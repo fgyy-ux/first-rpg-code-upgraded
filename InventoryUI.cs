@@ -5,6 +5,7 @@ public class InventoryUI : Control
     public Inventory PlayerInventory;
     public PackedScene SlotPreFab;
     public GridContainer GridContainer;
+    public Label SelectedItemName;
 
     public void RefreshSlots()
     {
@@ -17,13 +18,32 @@ public class InventoryUI : Control
         }
     }
 
+    public void ShowSelectedItem(InventorySlotData slotData)
+    {
+        if (slotData == null || slotData.IsEmpty)
+        {
+            SelectedItemName.Text = "";
+        }
+        else
+        {
+            SelectedItemName.Text = slotData.Item.DisplayName;
+        }
+    }
+
+    public bool IsPointerOverInventory()
+    {
+        Control panel = GetNode<Control>("PanelContainer");
+        return panel.GetGlobalRect().HasPoint(GetViewport().GetMousePosition());
+    }
+
     public override void _Ready()
     {
         PlayerInventory = GetNode<Inventory>("/root/World/Player/Inventory");
 
         SlotPreFab = GD.Load<PackedScene>("res://InventorySlot.tscn");
 
-        GridContainer = GetNode<GridContainer>("PanelContainer/ScrollContainer/GridContainer");
+        GridContainer = GetNode<GridContainer>("PanelContainer/VBoxContainer/ScrollContainer/GridContainer");
+        SelectedItemName = GetNode<Label>("PanelContainer/VBoxContainer/SelectedItemName");
 
         if (PlayerInventory == null)
         {
@@ -48,6 +68,7 @@ public class InventoryUI : Control
             if (slotInstance != null)
             {
                 slotInstance.SlotIndex = i;
+                slotInstance.OwnerUI = this; // Assign the OwnerUI reference to the InventorySlot instance
                 slotInstance.SlotData = PlayerInventory.Slots[i];
                 slotInstance.UpdateDisplay();
                 slotInstance.Name = $"Slot{i + 1:00}";

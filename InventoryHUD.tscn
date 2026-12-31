@@ -39,19 +39,28 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 custom_styles/panel = SubResource( 1 )
 
-[node name="ScrollContainer" type="ScrollContainer" parent="InventoryUI/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryUI/PanelContainer"]
 margin_left = 2.0
 margin_top = 3.0
 margin_right = 238.0
-margin_bottom = 197.0
+margin_bottom = 201.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="InventoryUI/PanelContainer/VBoxContainer"]
+margin_right = 236.0
+margin_bottom = 180.0
 rect_min_size = Vector2( 220, 180 )
 
-[node name="GridContainer" type="GridContainer" parent="InventoryUI/PanelContainer/ScrollContainer"]
+[node name="GridContainer" type="GridContainer" parent="InventoryUI/PanelContainer/VBoxContainer/ScrollContainer"]
 margin_right = 236.0
-margin_bottom = 194.0
+margin_bottom = 180.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 columns = 5
+
+[node name="SelectedItemName" type="Label" parent="InventoryUI/PanelContainer/VBoxContainer"]
+margin_top = 184.0
+margin_right = 236.0
+margin_bottom = 198.0
 
 [node name="TestInventory" type="Node" parent="."]
 script = ExtResource( 2 )
