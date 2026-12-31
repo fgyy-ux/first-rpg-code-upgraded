@@ -6,6 +6,17 @@ public class InventoryUI : Control
     public PackedScene SlotPreFab;
     public GridContainer GridContainer;
 
+    public void RefreshSlots()
+    {
+        foreach (Node child in GridContainer.GetChildren())
+        {
+            if (child is InventorySlot slot)
+            {
+                slot.UpdateDisplay();
+            }
+        }
+    }
+
     public override void _Ready()
     {
         PlayerInventory = GetNode<Inventory>("/root/World/Player/Inventory");

@@ -23,6 +23,7 @@ public class Player : KinematicBody2D
 	public float staminaRegen = 5.0f; 
 
 	private Inventory inventory;
+	private InventoryUI inventoryUI;
 
 	public override void _Ready()
 	{
@@ -33,6 +34,8 @@ public class Player : KinematicBody2D
 		.GetNode<ProgressBar>("World/CanvasLayer/GameUI/StaminaBar");
 
 		inventory = GetNode<Inventory>("Inventory");
+		inventoryUI = GetTree().Root
+		.GetNode<InventoryUI>("World/CanvasLayer/InventoryHUD/InventoryUI");
 	}
 
 	public override void _PhysicsProcess(float delta)
@@ -125,6 +128,7 @@ public class Player : KinematicBody2D
 			{
 				if (inventory.AddItem(item.Data, item.Amount))
 				{
+					inventoryUI.RefreshSlots();
 					GD.Print("Picked up: " + item.Data.DisplayName);
 					inventory.PrintContents();
 					item.QueueFree();
